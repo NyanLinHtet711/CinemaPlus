@@ -1,0 +1,7 @@
+*.class
+.vscode/
+.idea/
+.DS_Store
+out/
+bin/
+target/
