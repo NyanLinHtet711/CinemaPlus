@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MegaCinema — My Account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body data-page="dashboard">
+
+  <div id="nav-placeholder"></div>
+  <div id="global-ui-placeholder"></div>
+
+  <main>
+    <div class="container dashboard-layout">
+
+      <!-- ── Sidebar ── -->
+      <aside class="sidebar">
+        <div class="profile-section">
+          <div class="profile-avatar">AK</div>
+          <div class="profile-name">Apinya Khamhang</div>
+          <div style="margin-top:6px"><span class="badge badge-gold">🥇 Gold Member</span></div>
+          <div class="loyalty-bar-wrap">
+            <div class="loyalty-bar-label">
+              <span>4,820 pts</span>
+              <span>8,000 for Platinum</span>
+            </div>
+            <div class="loyalty-bar"><div class="loyalty-bar-fill"></div></div>
+          </div>
+        </div>
+        <ul class="sidebar-nav">
+          <li><a href="#" class="active">📊 Dashboard</a></li>
+          <li><a href="#">🎟️ My Bookings</a></li>
+          <li><a href="#">⭐ Watchlist</a></li>
+          <li><a href="#">💎 MegaPoints</a></li>
+          <li><a href="#" class="has-badge">🔔 Notifications <span class="notif-count">3</span></a></li>
+          <li><a href="#">⚙️ Settings</a></li>
+          <li><a href="../index.html">🚪 Sign Out</a></li>
+        </ul>
+      </aside>
+
+      <!-- ── Main Content ── -->
+      <div class="dashboard-main">
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon">🎟️</div><div class="stat-value" style="color:var(--red)">24</div><div class="stat-label">Total Bookings</div></div>
+          <div class="stat-card"><div class="stat-icon">⭐</div><div class="stat-value" style="color:var(--gold)">4,820</div><div class="stat-label">MegaPoints</div></div>
+          <div class="stat-card"><div class="stat-icon">❤️</div><div class="stat-value" style="color:var(--purple)">12</div><div class="stat-label">Watchlist</div></div>
+          <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-value" style="color:var(--blue)">฿9.2k</div><div class="stat-label">Total Spent</div></div>
+        </div>
+
+        <!-- Recent Bookings -->
+        <h3 class="dash-section-title">RECENT BOOKINGS</h3>
+        <div class="bookings-list">
+
+          <div class="booking-item">
+            <div class="booking-poster" style="background-image:url('https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=200&q=60')"></div>
+            <div class="booking-info">
+              <div class="booking-movie">Dune: Awakening</div>
+              <div class="booking-details">IMAX · May 26 · 19:30 · MegaCinema Central · Seats: F5, F6 · 2× Standard · ฿680</div>
+            </div>
+            <div class="booking-actions">
+              <span class="booking-status status-confirmed">Confirmed</span>
+              <button class="btn btn-outline ticket-btn" onclick="openTicket('Dune: Awakening','F5 · F6')">🎟️ Ticket</button>
+            </div>
+          </div>
+
+          <div class="booking-item">
+            <div class="booking-poster" style="background-image:url('https://images.unsplash.com/photo-1614680376739-414d95ff43df?w=200&q=60')"></div>
+            <div class="booking-info">
+              <div class="booking-movie">Nova Collapse</div>
+              <div class="booking-details">4K IMAX · May 19 · 21:00 · MegaCinema Siam · Seats: D8, D9, D10 · 3× Standard · ฿990</div>
+            </div>
+            <div class="booking-actions">
+              <span class="booking-status status-confirmed">Confirmed</span>
+              <button class="btn btn-outline ticket-btn" onclick="openTicket('Nova Collapse','D8 · D9 · D10')">🎟️ Ticket</button>
+            </div>
+          </div>
+
+          <div class="booking-item">
+            <div class="booking-poster" style="background-image:url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=200&q=60')"></div>
+            <div class="booking-info">
+              <div class="booking-movie">Phantom Horizon</div>
+              <div class="booking-details">Dolby Atmos · May 12 · 18:00 · MegaCinema Central · Seats: G3, G4 · 2× VIP · ฿980</div>
+            </div>
+            <div class="booking-actions">
+              <span class="booking-status status-expired">Past</span>
+              <button class="btn btn-outline ticket-btn" disabled style="opacity:.4">🎟️ Ticket</button>
+            </div>
+          </div>
+
+          <div class="booking-item">
+            <div class="booking-poster" style="background-image:url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=200&q=60')"></div>
+            <div class="booking-info">
+              <div class="booking-movie">The Last Kingdom</div>
+              <div class="booking-details">Standard · May 5 · 14:30 · MegaCinema Bangkapi · Seat: C11 · 1× Standard · ฿320</div>
+            </div>
+            <div class="booking-actions">
+              <span class="booking-status status-expired">Past</span>
+              <button class="btn btn-outline ticket-btn" disabled style="opacity:.4">🎟️ Ticket</button>
+            </div>
+          </div>
+
+        </div><!-- /bookings-list -->
+
+        <!-- Loyalty Points -->
+        <h3 class="dash-section-title" style="margin-top:40px">MEGAPOINTS HISTORY</h3>
+        <div class="points-list">
+          <div class="points-item"><div class="points-icon points-earn">+</div><div class="points-info"><div class="points-label">Dune: Awakening booking</div><div class="points-date">May 26, 2026</div></div><div class="points-val earn">+680 pts</div></div>
+          <div class="points-item"><div class="points-icon points-earn">+</div><div class="points-info"><div class="points-label">Nova Collapse booking</div><div class="points-date">May 19, 2026</div></div><div class="points-val earn">+990 pts</div></div>
+          <div class="points-item"><div class="points-icon points-spend">−</div><div class="points-info"><div class="points-label">Redeemed: Snack Combo</div><div class="points-date">May 15, 2026</div></div><div class="points-val spend">−200 pts</div></div>
+          <div class="points-item"><div class="points-icon points-earn">+</div><div class="points-info"><div class="points-label">Phantom Horizon booking</div><div class="points-date">May 12, 2026</div></div><div class="points-val earn">+980 pts</div></div>
+        </div>
+
+      </div><!-- /dashboard-main -->
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="../js/shared.js"></script>
+
+</body>
+</html>

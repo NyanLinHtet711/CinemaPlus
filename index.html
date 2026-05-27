@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MegaCinema — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body data-page="home">
+
+  <!-- Navbar injected by shared.js -->
+  <div id="nav-placeholder"></div>
+
+  <!-- Global UI (toast, ticket modal, float button) -->
+  <div id="global-ui-placeholder"></div>
+
+  <main>
+
+    <!-- ══════════════════════════════════════════
+         HERO SLIDER
+    ══════════════════════════════════════════ -->
+    <section class="hero" id="hero">
+      <div class="hero-slides">
+
+        <!-- Slide 1 -->
+        <div class="hero-slide active">
+          <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=1800&q=80')"></div>
+          <div class="hero-gradient"></div>
+          <div class="hero-content">
+            <div class="hero-tag">
+              <span class="badge badge-red">🔴 Now Showing</span>
+              <span class="badge badge-blue">IMAX</span>
+              <span class="badge badge-gold">4DX</span>
+            </div>
+            <div class="hero-rating">
+              <span class="stars">★★★★★</span>
+              <span>9.1</span>
+              <span class="muted">/ 10 IMDb</span>
+            </div>
+            <h1 class="hero-title">DUNE<br><span class="accent">AWAKENING</span></h1>
+            <div class="hero-meta">
+              <span>🎬 Sci-Fi · Adventure</span><span class="dot"></span>
+              <span>⏱ 2h 46m</span><span class="dot"></span>
+              <span>🌍 English</span><span class="dot"></span>
+              <span>🔞 PG-13</span>
+            </div>
+            <p class="hero-synopsis">Paul Atreides unites the Fremen as war consumes Arrakis. In a breathtaking final battle, the fate of the universe rests on a single prophecy.</p>
+            <div class="hero-actions">
+              <a href="pages/booking.html"  class="btn btn-primary">🎟️ Book Tickets</a>
+              <a href="pages/movies.html"   class="btn btn-outline">▶ Watch Trailer</a>
+              <a href="pages/movies.html"   class="btn btn-outline">ℹ More Info</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="hero-slide">
+          <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1800&q=80')"></div>
+          <div class="hero-gradient"></div>
+          <div class="hero-content">
+            <div class="hero-tag">
+              <span class="badge badge-gold">⭐ Featured</span>
+              <span class="badge badge-purple">Dolby Atmos</span>
+            </div>
+            <div class="hero-rating">
+              <span class="stars">★★★★☆</span>
+              <span>8.4</span>
+              <span class="muted">/ 10 IMDb</span>
+            </div>
+            <h1 class="hero-title">PHANTOM<br><span class="accent">HORIZON</span></h1>
+            <div class="hero-meta">
+              <span>🔪 Thriller · Mystery</span><span class="dot"></span>
+              <span>⏱ 2h 12m</span><span class="dot"></span>
+              <span>🌍 English</span>
+            </div>
+            <p class="hero-synopsis">A brilliant detective pursues a ghost-like killer across neon-lit cities. Every clue leads deeper into a conspiracy that could unravel society itself.</p>
+            <div class="hero-actions">
+              <a href="pages/booking.html" class="btn btn-primary">🎟️ Book Tickets</a>
+              <a href="pages/movies.html"  class="btn btn-outline">▶ Watch Trailer</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="hero-slide">
+          <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1614680376739-414d95ff43df?w=1800&q=80')"></div>
+          <div class="hero-gradient"></div>
+          <div class="hero-content">
+            <div class="hero-tag">
+              <span class="badge badge-red">🔴 Premiere</span>
+              <span class="badge badge-blue">IMAX 3D</span>
+            </div>
+            <div class="hero-rating">
+              <span class="stars">★★★★★</span>
+              <span>9.4</span>
+              <span class="muted">/ 10 IMDb</span>
+            </div>
+            <h1 class="hero-title">NOVA<br><span class="accent">COLLAPSE</span></h1>
+            <div class="hero-meta">
+              <span>🚀 Sci-Fi · Drama</span><span class="dot"></span>
+              <span>⏱ 3h 05m</span><span class="dot"></span>
+              <span>🌍 English · Thai</span>
+            </div>
+            <p class="hero-synopsis">When a star goes supernova, humanity's last ark ship must navigate collapsing spacetime. A mother and son separated by light-years fight to find each other.</p>
+            <div class="hero-actions">
+              <a href="pages/booking.html" class="btn btn-primary">🎟️ Book Tickets</a>
+              <a href="pages/movies.html"  class="btn btn-outline">▶ Watch Trailer</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Thumbnail minimap -->
+      <div class="hero-minimap">
+        <div class="minimap-card active" style="background-image:url('https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=200&q=60')" onclick="goToSlide(0)"></div>
+        <div class="minimap-card"        style="background-image:url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=200&q=60')" onclick="goToSlide(1)"></div>
+        <div class="minimap-card"        style="background-image:url('https://images.unsplash.com/photo-1614680376739-414d95ff43df?w=200&q=60')" onclick="goToSlide(2)"></div>
+      </div>
+
+      <!-- Dot indicators -->
+      <div class="hero-indicators">
+        <div class="indicator active" onclick="goToSlide(0)"></div>
+        <div class="indicator"        onclick="goToSlide(1)"></div>
+        <div class="indicator"        onclick="goToSlide(2)"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         QUICK BOOKING WIDGET
+    ══════════════════════════════════════════ -->
+    <div class="container">
+      <div class="booking-widget">
+        <h3>🎟️ Quick Booking</h3>
+        <div class="booking-grid">
+          <div class="bfield">
+            <label>Movie</label>
+            <select>
+              <option>Dune: Awakening</option>
+              <option>Phantom Horizon</option>
+              <option>Nova Collapse</option>
+              <option>The Last Kingdom</option>
+              <option>Blood Moon Rising</option>
+            </select>
+          </div>
+          <div class="bfield">
+            <label>Cinema</label>
+            <select>
+              <option>MegaCinema Central World</option>
+              <option>MegaCinema Siam Paragon</option>
+              <option>MegaCinema Bangkapi</option>
+              <option>MegaCinema Pattaya</option>
+            </select>
+          </div>
+          <div class="bfield">
+            <label>Date</label>
+            <input type="date" value="2026-05-26">
+          </div>
+          <div class="bfield">
+            <label>Format</label>
+            <select>
+              <option>IMAX</option>
+              <option>Standard</option>
+              <option>Dolby Atmos</option>
+              <option>4DX</option>
+              <option>VIP Recliner</option>
+            </select>
+          </div>
+          <a href="pages/booking.html" class="btn btn-primary">Find Showtimes →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         NOW SHOWING
+    ══════════════════════════════════════════ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-subtitle">In Theatres Now</div>
+            <h2 class="section-title">NOW SHOWING</h2>
+          </div>
+          <a href="pages/movies.html" class="see-all">View All →</a>
+        </div>
+        <div class="movies-grid">
+
+          <a href="pages/movies.html" class="movie-card">
+            <div class="card-img-wrap">
+              <img class="card-img" src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=400&q=70" alt="Dune: Awakening">
+              <div class="card-badges"><span class="badge badge-blue" style="font-size:.62rem">IMAX</span></div>
+              <div class="card-rating-badge"><span class="star">★</span> 9.1</div>
+              <div class="card-overlay"><div class="overlay-actions">
+                <a href="pages/booking.html" class="overlay-btn play-btn" onclick="event.stopPropagation()">🎟️ Book</a>
+                <button class="overlay-btn wishlist-btn" onclick="event.stopPropagation();showToast('💝 Saved!','Added to wishlist.')">♡</button>
+              </div></div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">Dune: Awakening</div>
+              <div class="card-meta"><span>Sci-Fi · Adventure</span><span>⏱ 2h 46m</span></div>
+            </div>
+          </a>
+
+          <a href="pages/movies.html" class="movie-card">
+            <div class="card-img-wrap">
+              <img class="card-img" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&q=70" alt="Phantom Horizon">
+              <div class="card-badges"><span class="badge badge-purple" style="font-size:.62rem">Dolby</span></div>
+              <div class="card-rating-badge"><span class="star">★</span> 8.4</div>
+              <div class="card-overlay"><div class="overlay-actions">
+                <a href="pages/booking.html" class="overlay-btn play-btn" onclick="event.stopPropagation()">🎟️ Book</a>
+                <button class="overlay-btn wishlist-btn" onclick="event.stopPropagation();showToast('💝 Saved!','Added to wishlist.')">♡</button>
+              </div></div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">Phantom Horizon</div>
+              <div class="card-meta"><span>Thriller · Mystery</span><span>⏱ 2h 12m</span></div>
+            </div>
+          </a>
+
+          <a href="pages/movies.html" class="movie-card">
+            <div class="card-img-wrap">
+              <img class="card-img" src="https://images.unsplash.com/photo-1614680376739-414d95ff43df?w=400&q=70" alt="Nova Collapse">
+              <div class="card-badges"><span class="badge badge-red" style="font-size:.62rem">4K IMAX</span></div>
+              <div class="card-rating-badge"><span class="star">★</span> 9.4</div>
+              <div class="card-overlay"><div class="overlay-actions">
+                <a href="pages/booking.html" class="overlay-btn play-btn" onclick="event.stopPropagation()">🎟️ Book</a>
+                <button class="overlay-btn wishlist-btn" onclick="event.stopPropagation();showToast('💝 Saved!','Added to wishlist.')">♡</button>
+              </div></div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">Nova Collapse</div>
+              <div class="card-meta"><span>Sci-Fi · Drama</span><span>⏱ 3h 05m</span></div>
+            </div>
+          </a>
+
+          <a href="pages/movies.html" class="movie-card">
+            <div class="card-img-wrap">
+              <img class="card-img" src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&q=70" alt="The Last Kingdom">
+              <div class="card-badges"><span class="badge badge-gold" style="font-size:.62rem">VIP</span></div>
+              <div class="card-rating-badge"><span class="star">★</span> 8.7</div>
+              <div class="card-overlay"><div class="overlay-actions">
+                <a href="pages/booking.html" class="overlay-btn play-btn" onclick="event.stopPropagation()">🎟️ Book</a>
+                <button class="overlay-btn wishlist-btn" onclick="event.stopPropagation();showToast('💝 Saved!','Added to wishlist.')">♡</button>
+              </div></div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">The Last Kingdom</div>
+              <div class="card-meta"><span>Action · History</span><span>⏱ 2h 28m</span></div>
+            </div>
+          </a>
+
+          <a href="pages/movies.html" class="movie-card">
+            <div class="card-img-wrap">
+              <img class="card-img" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&q=70" alt="Echoes of Eternity">
+              <div class="card-rating-badge"><span class="star">★</span> 7.9</div>
+              <div class="card-overlay"><div class="overlay-actions">
+                <a href="pages/booking.html" class="overlay-btn play-btn" onclick="event.stopPropagation()">🎟️ Book</a>
+                <button class="overlay-btn wishlist-btn" onclick="event.stopPropagation();showToast('💝 Saved!','Added to wishlist.')">♡</button>
+              </div></div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">Echoes of Eternity</div>
+              <div class="card-meta"><span>Drama · Romance</span><span>⏱ 1h 58m</span></div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         TRENDING CAROUSEL
+    ══════════════════════════════════════════ -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-subtitle">🔥 Hot This Week</div>
+            <h2 class="section-title">TRENDING</h2>
+          </div>
+          <a href="pages/movies.html" class="see-all">See All →</a>
+        </div>
+        <div class="carousel-wrap">
+          <div class="carousel" id="trendingCarousel">
+            <a href="pages/movies.html" class="movie-card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1509281373149-e957c6296406?w=300&q=70" alt=""><div class="card-badges"><span class="badge badge-red" style="font-size:.62rem">#1</span></div><div class="card-rating-badge"><span class="star">★</span> 9.2</div><div class="card-overlay"><div class="overlay-actions"><a href="pages/booking.html" class="overlay-btn play-btn" onclick="event.stopPropagation()">Book</a><button class="overlay-btn wishlist-btn">♡</button></div></div></div><div class="card-info"><div class="card-title">Crimson Void</div><div class="card-meta"><span>Action</span><span>⏱ 2h 20m</span></div></div></a>
+            <a href="pages/movies.html" class="movie-card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=300&q=70" alt=""><div class="card-badges"><span class="badge badge-red" style="font-size:.62rem">#2</span></div><div class="card-rating-badge"><span class="star">★</span> 8.8</div><div class="card-overlay"><div class="overlay-actions"><a href="pages/booking.html" class="overlay-btn play-btn" onclick="event.stopPropagation()">Book</a><button class="overlay-btn wishlist-btn">♡</button></div></div></div><div class="card-info"><div class="card-title">Wildfire Theory</div><div class="card-meta"><span>Drama</span><span>⏱ 1h 54m</span></div></div></a>
+            <a href="pages/movies.html" class="movie-card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=300&q=70" alt=""><div class="card-badges"><span class="badge badge-red" style="font-size:.62rem">#3</span></div><div class="card-rating-badge"><span class="star">★</span> 8.6</div><div class="card-overlay"><div class="overlay-actions"><a href="pages/booking.html" class="overlay-btn play-btn" onclick="event.stopPropagation()">Book</a><button class="overlay-btn wishlist-btn">♡</button></div></div></div><div class="card-info"><div class="card-title">The Forgotten Path</div><div class="card-meta"><span>Mystery</span><span>⏱ 2h 08m</span></div></div></a>
+            <a href="pages/movies.html" class="movie-card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=300&q=70" alt=""><div class="card-badges"><span class="badge badge-red" style="font-size:.62rem">#4</span></div><div class="card-rating-badge"><span class="star">★</span> 8.3</div><div class="card-overlay"><div class="overlay-actions"><a href="pages/booking.html" class="overlay-btn play-btn" onclick="event.stopPropagation()">Book</a><button class="overlay-btn wishlist-btn">♡</button></div></div></div><div class="card-info"><div class="card-title">Neon Syndicate</div><div class="card-meta"><span>Thriller</span><span>⏱ 2h 15m</span></div></div></a>
+            <a href="pages/movies.html" class="movie-card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=300&q=70" alt=""><div class="card-badges"><span class="badge badge-red" style="font-size:.62rem">#5</span></div><div class="card-rating-badge"><span class="star">★</span> 8.1</div><div class="card-overlay"><div class="overlay-actions"><a href="pages/booking.html" class="overlay-btn play-btn" onclick="event.stopPropagation()">Book</a><button class="overlay-btn wishlist-btn">♡</button></div></div></div><div class="card-info"><div class="card-title">Dark Meridian</div><div class="card-meta"><span>Horror</span><span>⏱ 1h 48m</span></div></div></a>
+            <a href="pages/movies.html" class="movie-card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1620336655052-b57986f5a26a?w=300&q=70" alt=""><div class="card-badges"><span class="badge badge-red" style="font-size:.62rem">#6</span></div><div class="card-rating-badge"><span class="star">★</span> 7.9</div><div class="card-overlay"><div class="overlay-actions"><a href="pages/booking.html" class="overlay-btn play-btn" onclick="event.stopPropagation()">Book</a><button class="overlay-btn wishlist-btn">♡</button></div></div></div><div class="card-info"><div class="card-title">Obsidian Sky</div><div class="card-meta"><span>Fantasy</span><span>⏱ 2h 34m</span></div></div></a>
+          </div>
+          <div class="carousel-nav">
+            <button class="carousel-btn" onclick="scrollCarousel('trendingCarousel',-1)">‹</button>
+            <button class="carousel-btn" onclick="scrollCarousel('trendingCarousel',1)">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         PROMOTIONS
+    ══════════════════════════════════════════ -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-subtitle">Exclusive Deals</div>
+            <h2 class="section-title">OFFERS & PROMOS</h2>
+          </div>
+        </div>
+        <div class="promo-grid">
+          <div class="promo-card">
+            <div class="promo-bg" style="background-image:url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=800&q=70')"></div>
+            <div class="promo-grad" style="background:linear-gradient(135deg,rgba(8,8,16,.9),rgba(232,23,58,.3))"></div>
+            <div class="promo-content">
+              <div class="promo-badge"><span class="badge badge-red">🔥 HOT DEAL</span></div>
+              <div class="promo-title">BUY 2<br>GET 1 FREE</div>
+              <div class="promo-desc">Every Tuesday — Standard & Deluxe seats.<br>Code: <strong>MEGATHREE</strong></div>
+              <button class="btn btn-primary" onclick="showToast('🎉 Code copied!','Use MEGATHREE at checkout.')">Grab Deal</button>
+            </div>
+          </div>
+          <div class="promo-col">
+            <div class="promo-card promo-sm">
+              <div class="promo-bg" style="background-image:url('https://images.unsplash.com/photo-1585647347483-22b66260dfff?w=400&q=70')"></div>
+              <div class="promo-grad" style="background:linear-gradient(135deg,rgba(8,8,16,.95),rgba(139,92,246,.3))"></div>
+              <div class="promo-content">
+                <div class="promo-badge"><span class="badge badge-purple">💎 MEMBERS</span></div>
+                <div class="promo-title">DIAMOND PREMIERE</div>
+                <div class="promo-desc">Platinum & Diamond members get exclusive premiere access.</div>
+                <a href="pages/dashboard.html" class="btn btn-outline">Join Now</a>
+              </div>
+            </div>
+            <div class="promo-card promo-sm">
+              <div class="promo-bg" style="background-image:url('https://images.unsplash.com/photo-1627873649417-c67f701aabd4?w=400&q=70')"></div>
+              <div class="promo-grad" style="background:linear-gradient(135deg,rgba(8,8,16,.95),rgba(245,200,66,.3))"></div>
+              <div class="promo-content">
+                <div class="promo-badge"><span class="badge badge-gold">🍿 COMBO</span></div>
+                <div class="promo-title">SNACK BUNDLE</div>
+                <div class="promo-desc">Large Popcorn + 2 Drinks for only ฿299.</div>
+                <a href="pages/booking.html" class="btn btn-gold">Add to Order</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         CINEMA LOCATIONS PREVIEW
+    ══════════════════════════════════════════ -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-subtitle">Find Us Everywhere</div>
+            <h2 class="section-title">CINEMA LOCATIONS</h2>
+          </div>
+          <a href="pages/locations.html" class="see-all">All Locations →</a>
+        </div>
+        <div class="locations-grid">
+          <a href="pages/locations.html" class="location-card">
+            <div class="location-img" style="background-image:url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=500&q=70')">
+              <div class="location-facilities"><span class="facility-chip">IMAX</span><span class="facility-chip">4DX</span><span class="facility-chip">Dolby</span></div>
+            </div>
+            <div class="location-body">
+              <div class="location-name">MegaCinema Central World</div>
+              <div class="location-address">📍 999 Rama I Rd, Pathum Wan, Bangkok</div>
+              <div class="location-screens"><span class="screen-chip">12 Screens</span><span class="screen-chip">2,400 Seats</span><span class="screen-chip">Recliner</span></div>
+            </div>
+          </a>
+          <a href="pages/locations.html" class="location-card">
+            <div class="location-img" style="background-image:url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&q=70')">
+              <div class="location-facilities"><span class="facility-chip">IMAX</span><span class="facility-chip">Dolby</span></div>
+            </div>
+            <div class="location-body">
+              <div class="location-name">MegaCinema Siam Paragon</div>
+              <div class="location-address">📍 991 Rama I Rd, Pathum Wan, Bangkok</div>
+              <div class="location-screens"><span class="screen-chip">9 Screens</span><span class="screen-chip">1,800 Seats</span><span class="screen-chip">VIP Lounge</span></div>
+            </div>
+          </a>
+          <a href="pages/locations.html" class="location-card">
+            <div class="location-img" style="background-image:url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=500&q=70')">
+              <div class="location-facilities"><span class="facility-chip">4DX</span><span class="facility-chip">ScreenX</span></div>
+            </div>
+            <div class="location-body">
+              <div class="location-name">MegaCinema Bangkapi</div>
+              <div class="location-address">📍 3522 Lat Phrao Rd, Bangkok</div>
+              <div class="location-screens"><span class="screen-chip">8 Screens</span><span class="screen-chip">1,600 Seats</span><span class="screen-chip">Parking</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         REVIEWS
+    ══════════════════════════════════════════ -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-subtitle">What People Say</div>
+            <h2 class="section-title">GUEST REVIEWS</h2>
+          </div>
+        </div>
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">The IMAX experience at MegaCinema Central is simply unparalleled. Best cinema in Bangkok, hands down.</p>
+            <div class="reviewer"><div class="reviewer-avatar">PR</div><div><div class="reviewer-name">Priya Rajesh</div><div class="reviewer-date">Dune: Awakening · May 22, 2026</div></div></div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">Been a Diamond member for two years. Free IMAX upgrades, premiere invites — totally worth every baht.</p>
+            <div class="reviewer"><div class="reviewer-avatar">TW</div><div><div class="reviewer-name">Thomas Weller</div><div class="reviewer-date">Diamond Member</div></div></div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★☆</div>
+            <p class="review-text">The 4DX seats were mind-blowing — literally felt the seat shake during the explosions. Staff is always professional!</p>
+            <div class="reviewer"><div class="reviewer-avatar">NA</div><div><div class="reviewer-name">Nattaya Akhom</div><div class="reviewer-date">Nova Collapse · May 19, 2026</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer injected by shared.js -->
+  <div id="footer-placeholder"></div>
+
+  <script src="js/shared.js"></script>
+  <script src="js/home.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,201 @@
+/* ============================================================
+   MEGACINEMA — Booking Page Styles
+   ============================================================ */
+
+.booking-page  { padding: 100px 0 80px; }
+
+.booking-header { margin-bottom: 36px; }
+.booking-chips  { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.chip {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: 0.82rem;
+}
+.chip-blue { background: rgba(0,212,255,0.1); border-color: rgba(0,212,255,0.3); color: var(--blue); }
+
+/* ─── Layout ─────────────────────────────────────────────── */
+.booking-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 32px;
+  align-items: start;
+}
+
+/* ─── Screen ─────────────────────────────────────────────── */
+.screen-wrap  { text-align: center; margin-bottom: 40px; }
+.screen-bar   {
+  display: inline-block;
+  width: 70%; height: 10px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent);
+  border-radius: 4px 4px 0 0;
+  margin-bottom: 4px;
+}
+.screen-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; }
+
+/* ─── Seat Grid ──────────────────────────────────────────── */
+.seats-grid { display: flex; flex-direction: column; gap: 8px; max-width: 600px; margin: 0 auto; }
+.seat-row   { display: flex; align-items: center; gap: 8px; }
+.row-label  { width: 20px; font-size: 0.72rem; color: var(--muted); text-align: center; flex-shrink: 0; }
+.seats      { display: flex; gap: 6px; flex: 1; justify-content: center; flex-wrap: wrap; }
+
+.seat {
+  width: 32px; height: 28px;
+  border-radius: 6px 6px 3px 3px;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.06);
+  transition: all 0.2s;
+  font-size: 0.65rem;
+  color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  font-family: var(--font-body);
+}
+.seat::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 2px; right: 2px;
+  height: 3px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 0 0 3px 3px;
+}
+.seat:hover:not(.taken)   { background: rgba(0,212,255,0.3); border-color: var(--blue); }
+.seat.selected            { background: var(--red); border-color: var(--red); color: white; box-shadow: 0 0 12px var(--red-glow); }
+.seat.taken               { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.06); cursor: not-allowed; opacity: 0.4; }
+.seat.vip                 { border-color: rgba(245,200,66,0.4); background: rgba(245,200,66,0.08); }
+.seat.vip:hover:not(.taken) { background: rgba(245,200,66,0.3); border-color: var(--gold); }
+.seat.vip.selected        { background: var(--gold); border-color: var(--gold); color: var(--black); }
+.seat.couple              { width: 70px; border-color: rgba(139,92,246,0.4); background: rgba(139,92,246,0.08); border-radius: 10px 10px 4px 4px; }
+.seat.couple:hover:not(.taken) { background: rgba(139,92,246,0.3); border-color: var(--purple); }
+.seat.couple.selected     { background: var(--purple); border-color: var(--purple); color: white; }
+
+/* ─── Seat Legend ────────────────────────────────────────── */
+.seat-legend {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.legend-item  { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--muted); }
+.legend-swatch { width: 20px; height: 16px; border-radius: 4px 4px 2px 2px; border: 1px solid; }
+.swatch-available { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.15); }
+.swatch-selected  { background: var(--red); border-color: var(--red); }
+.swatch-taken     { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.06); opacity: 0.4; }
+.swatch-vip       { background: rgba(245,200,66,0.08); border-color: rgba(245,200,66,0.4); }
+.swatch-couple    { background: rgba(139,92,246,0.08); border-color: rgba(139,92,246,0.4); width: 40px; }
+
+/* ─── Order Summary Panel ────────────────────────────────── */
+.booking-summary {
+  background: var(--card);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 24px;
+  position: sticky;
+  top: 90px;
+}
+.summary-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--glass-border);
+}
+.summary-movie  { display: flex; gap: 12px; margin-bottom: 20px; }
+.summary-poster { width: 60px; height: 90px; border-radius: 8px; background-size: cover; background-position: center; flex-shrink: 0; }
+.summary-movie-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+.summary-show   { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+.summary-breakdown { margin-bottom: 20px; }
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 0.85rem;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.summary-row:last-child { border-bottom: none; }
+.summary-row .label { color: var(--muted); }
+.discount-row .label, .discount-row span { color: var(--red); }
+.total-row { font-weight: 700; font-size: 1rem; padding-top: 12px; border-top: 1px solid var(--glass-border); border-bottom: none; margin-top: 4px; }
+.total-amount { color: var(--gold); font-size: 1.1rem; }
+
+/* ─── Snacks ─────────────────────────────────────────────── */
+.snacks-section { margin-bottom: 16px; }
+.snacks-title   { font-size: 0.8rem; font-weight: 600; margin-bottom: 10px; }
+.snack-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  transition: all 0.2s;
+}
+.snack-item:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.15); }
+.snack-emoji  { font-size: 1.2rem; }
+.snack-info   { flex: 1; }
+.snack-name   { font-size: 0.82rem; font-weight: 600; }
+.snack-price  { font-size: 0.75rem; color: var(--muted); }
+.snack-qty    { display: flex; align-items: center; gap: 8px; background: var(--glass); border: 1px solid var(--glass-border); border-radius: 6px; padding: 4px 8px; }
+.qty-btn {
+  width: 20px; height: 20px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.1);
+  color: var(--white);
+  font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: var(--font-body);
+  border: none;
+}
+.qty-btn:hover { background: var(--red); }
+.qty-num { font-size: 0.85rem; font-weight: 600; min-width: 16px; text-align: center; }
+
+/* ─── Promo Code ─────────────────────────────────────────── */
+.promo-row { display: flex; gap: 8px; margin-bottom: 8px; }
+.promo-input {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.promo-input:focus { border-color: var(--red); }
+.promo-input::placeholder { color: var(--muted); }
+.promo-apply {
+  padding: 10px 16px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: var(--white);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-body);
+}
+.promo-apply:hover { background: rgba(255,255,255,0.1); }
+.promo-msg    { font-size: 0.78rem; min-height: 20px; margin-bottom: 12px; }
+
+/* ─── Pay Button ─────────────────────────────────────────── */
+.pay-btn    { width: 100%; justify-content: center; margin-bottom: 10px; }
+.secure-note { text-align: center; font-size: 0.72rem; color: var(--muted); }
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .booking-layout { grid-template-columns: 1fr; }
+  .booking-summary { position: static; }
+}

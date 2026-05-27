@@ -1,0 +1,239 @@
+/* ============================================================
+   MEGACINEMA — Home Page Styles
+   ============================================================ */
+
+/* ─── Hero Slider ────────────────────────────────────────── */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  overflow: hidden;
+}
+.hero-slides { position: relative; width: 100%; height: 100%; }
+.hero-slide  { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
+.hero-slide.active { opacity: 1; }
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+  filter: brightness(0.45) saturate(1.2);
+  transform: scale(1.05);
+  animation: zoomIn 8s ease forwards;
+}
+@keyframes zoomIn { from { transform: scale(1.05); } to { transform: scale(1.0); } }
+
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(8,8,16,0.95) 0%, rgba(8,8,16,0.6) 40%, rgba(8,8,16,0.1) 70%, transparent 100%),
+    linear-gradient(to top,   rgba(8,8,16,1) 0%, transparent 40%);
+}
+.hero-content {
+  position: absolute;
+  bottom: 18%;
+  left: 0; right: 0;
+  padding: 0 48px;
+  max-width: 720px;
+}
+.hero-tag    { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.hero-rating { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; }
+.hero-rating .stars { color: var(--gold); letter-spacing: -2px; }
+.hero-rating .muted { color: var(--muted); }
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+  text-shadow: 0 4px 40px rgba(0,0,0,0.5);
+}
+.hero-title .accent { color: var(--red); }
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.hero-meta .dot { width: 3px; height: 3px; background: var(--muted); border-radius: 50%; }
+
+.hero-synopsis {
+  color: rgba(240,240,248,0.75);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 28px;
+  max-width: 520px;
+}
+.hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+.hero-indicators {
+  position: absolute;
+  bottom: 5%;
+  left: 48px;
+  display: flex;
+  gap: 8px;
+}
+.indicator {
+  width: 32px; height: 3px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.indicator.active { width: 64px; background: var(--red); }
+
+.hero-minimap {
+  position: absolute;
+  right: 48px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.minimap-card {
+  width: 90px; height: 130px;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.3s;
+  opacity: 0.5;
+  overflow: hidden;
+}
+.minimap-card.active  { border-color: var(--red); opacity: 1; box-shadow: 0 0 20px var(--red-glow); }
+.minimap-card::after  { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); }
+
+/* ─── Quick Booking Widget ───────────────────────────────── */
+.booking-widget {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 24px;
+  margin: -60px auto 0;
+  max-width: 1100px;
+  position: relative;
+  z-index: 10;
+}
+.booking-widget h3 {
+  font-family: var(--font-display);
+  letter-spacing: 2px;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+.booking-grid {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1.5fr 1.2fr auto;
+  gap: 12px;
+  align-items: end;
+}
+.bfield label {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.bfield select,
+.bfield input {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+  -webkit-appearance: none;
+}
+.bfield select:focus,
+.bfield input:focus { border-color: var(--red); }
+.bfield select option { background: #1a1a2e; }
+
+/* ─── Promotions ─────────────────────────────────────────── */
+.promo-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+.promo-col  { display: flex; flex-direction: column; gap: 20px; }
+.promo-card {
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  padding: 32px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.promo-card:hover { transform: scale(1.02); }
+.promo-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.4);
+}
+.promo-grad    { position: absolute; inset: 0; }
+.promo-content { position: relative; z-index: 1; width: 100%; }
+.promo-badge   { margin-bottom: 10px; }
+.promo-title   { font-family: var(--font-display); font-size: 2rem; letter-spacing: 2px; line-height: 1; margin-bottom: 8px; }
+.promo-desc    { font-size: 0.85rem; color: rgba(240,240,248,0.75); margin-bottom: 16px; }
+.promo-sm .promo-title { font-size: 1.5rem; }
+
+/* ─── Reviews ────────────────────────────────────────────── */
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.review-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 24px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s;
+  position: relative;
+}
+.review-card:hover { border-color: rgba(255,255,255,0.15); transform: translateY(-4px); }
+.review-card::before {
+  content: '"';
+  position: absolute;
+  top: -10px; left: 20px;
+  font-family: var(--font-serif);
+  font-size: 5rem;
+  color: var(--red);
+  opacity: 0.3;
+  line-height: 1;
+}
+.review-stars   { color: var(--gold); font-size: 0.9rem; margin-bottom: 12px; letter-spacing: 2px; }
+.review-text    { font-size: 0.9rem; color: rgba(240,240,248,0.8); line-height: 1.7; margin-bottom: 16px; }
+.reviewer       { display: flex; align-items: center; gap: 12px; }
+.reviewer-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--red), var(--purple));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.reviewer-name { font-weight: 600; font-size: 0.9rem; }
+.reviewer-date { font-size: 0.78rem; color: var(--muted); }
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .booking-grid { grid-template-columns: 1fr 1fr; }
+  .booking-grid .btn { grid-column: 1 / -1; }
+  .promo-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .hero-content    { padding: 0 24px; }
+  .hero-minimap    { display: none; }
+  .hero-indicators { left: 24px; }
+}

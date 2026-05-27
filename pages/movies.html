@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MegaCinema — Movies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/movies.css">
+</head>
+<body data-page="movies">
+
+  <div id="nav-placeholder"></div>
+  <div id="global-ui-placeholder"></div>
+
+  <main>
+
+    <!-- ── Movie Hero Banner ── -->
+    <section class="movie-hero">
+      <div class="movie-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=1800&q=80')"></div>
+      <div class="movie-hero-gradient"></div>
+      <div class="movie-hero-content container">
+        <div class="movie-poster-sm">
+          <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=300&q=70" alt="Dune: Awakening">
+        </div>
+        <div class="movie-hero-info">
+          <div class="badge-row">
+            <span class="badge badge-blue">IMAX</span>
+            <span class="badge badge-gold">4DX</span>
+            <span class="badge badge-red">PG-13</span>
+          </div>
+          <h1 class="movie-main-title">DUNE:<br>AWAKENING</h1>
+          <div class="movie-hero-meta">
+            <span>🎬 Sci-Fi · Adventure</span><span class="dot"></span>
+            <span>⏱ 2h 46m</span><span class="dot"></span>
+            <span>🌍 English</span><span class="dot"></span>
+            <span>📅 May 15, 2026</span>
+          </div>
+          <div class="movie-ratings">
+            <div class="rating-circle"><div class="rating-score" style="color:var(--gold)">9.1</div><div class="rating-source">IMDb</div></div>
+            <div class="rating-circle"><div class="rating-score" style="color:#fa320a">97%</div><div class="rating-source">Rotten Tomatoes</div></div>
+            <div class="rating-circle"><div class="rating-score" style="color:var(--blue)">96%</div><div class="rating-source">Audience Score</div></div>
+          </div>
+          <div class="movie-hero-actions">
+            <a href="booking.html" class="btn btn-primary">🎟️ Book Tickets Now</a>
+            <button class="btn btn-outline trailer-btn" onclick="toggleTrailer()">▶ Play Trailer</button>
+            <button class="btn btn-outline" onclick="showToast('💝 Saved!','Added to your watchlist.')">♡ Wishlist</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Movie Detail Body ── -->
+    <div class="container movie-body">
+      <div class="movie-main-col">
+
+        <!-- Synopsis -->
+        <div class="detail-block">
+          <h3 class="detail-heading">SYNOPSIS</h3>
+          <p class="synopsis-text">Paul Atreides has fully embraced his role as the Lisan al-Gaib, leading the Fremen against the combined forces of House Harkonnen and the Emperor. As the spice wars reach their apocalyptic crescendo, ancient prophecies collide with brutal political reality across the infinite dunes of Arrakis. A sweeping epic conclusion to the greatest sci-fi saga ever told.</p>
+        </div>
+
+        <!-- Cast & Crew -->
+        <div class="detail-block">
+          <h3 class="detail-heading">CAST & CREW</h3>
+          <div class="cast-grid">
+            <div class="cast-card"><div class="cast-avatar" style="background:linear-gradient(135deg,#e8173a,#8b5cf6)">👤</div><div class="cast-name">T. Chalamet</div><div class="cast-role">Paul Atreides</div></div>
+            <div class="cast-card"><div class="cast-avatar" style="background:linear-gradient(135deg,#8b5cf6,#00d4ff)">👤</div><div class="cast-name">Z. Caldwell</div><div class="cast-role">Chani</div></div>
+            <div class="cast-card"><div class="cast-avatar" style="background:linear-gradient(135deg,#f5c842,#e8173a)">👤</div><div class="cast-name">R. Ferguson</div><div class="cast-role">Lady Jessica</div></div>
+            <div class="cast-card"><div class="cast-avatar" style="background:linear-gradient(135deg,#00d4ff,#8b5cf6)">👤</div><div class="cast-name">J. Brolin</div><div class="cast-role">Gurney Halleck</div></div>
+            <div class="cast-card"><div class="cast-avatar" style="background:linear-gradient(135deg,#e8173a,#f5c842)">🎬</div><div class="cast-name">D. Villeneuve</div><div class="cast-role">Director</div></div>
+          </div>
+        </div>
+
+        <!-- Showtimes -->
+        <div class="detail-block">
+          <h3 class="detail-heading">SHOWTIMES</h3>
+          <div class="date-tabs">
+            <button class="date-tab active">Mon May 25</button>
+            <button class="date-tab">Tue May 26</button>
+            <button class="date-tab">Wed May 27</button>
+            <button class="date-tab">Thu May 28</button>
+            <button class="date-tab">Fri May 29</button>
+          </div>
+          <div class="showtime-location">
+            <div class="showtime-location-name">MegaCinema Central World</div>
+            <div class="showtime-slots">
+              <a href="booking.html" class="showtime-slot imax"><strong>10:30</strong> IMAX</a>
+              <a href="booking.html" class="showtime-slot imax"><strong>13:15</strong> 4DX</a>
+              <a href="booking.html" class="showtime-slot vip"><strong>16:00</strong> VIP</a>
+              <a href="booking.html" class="showtime-slot std"><strong>19:30</strong> IMAX</a>
+              <a href="booking.html" class="showtime-slot std"><strong>22:15</strong> Standard</a>
+            </div>
+          </div>
+          <div class="showtime-location">
+            <div class="showtime-location-name">MegaCinema Siam Paragon</div>
+            <div class="showtime-slots">
+              <a href="booking.html" class="showtime-slot std"><strong>11:00</strong> Standard</a>
+              <a href="booking.html" class="showtime-slot imax"><strong>14:30</strong> IMAX</a>
+              <a href="booking.html" class="showtime-slot vip"><strong>18:00</strong> VIP</a>
+              <a href="booking.html" class="showtime-slot std"><strong>21:00</strong> Standard</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="movie-sidebar">
+
+        <!-- Trailer Embed -->
+        <div class="trailer-card" id="trailerCard">
+          <div class="trailer-thumb">
+            <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=600&q=60" alt="Trailer">
+            <button class="trailer-play-btn" onclick="toggleTrailer()">▶</button>
+          </div>
+          <div class="trailer-label">Official Trailer — 2m 34s</div>
+        </div>
+
+        <!-- Movie Details -->
+        <div class="info-card">
+          <h4 class="info-card-title">MOVIE DETAILS</h4>
+          <div class="info-rows">
+            <div class="info-row"><span class="info-label">Genre</span><span>Sci-Fi, Adventure</span></div>
+            <div class="info-row"><span class="info-label">Duration</span><span>2h 46m</span></div>
+            <div class="info-row"><span class="info-label">Language</span><span>English</span></div>
+            <div class="info-row"><span class="info-label">Release</span><span>May 15, 2026</span></div>
+            <div class="info-row"><span class="info-label">Rating</span><span>PG-13</span></div>
+            <div class="info-row"><span class="info-label">Studio</span><span>Legendary Pictures</span></div>
+          </div>
+        </div>
+
+        <a href="booking.html" class="btn btn-primary" style="width:100%;justify-content:center">🎟️ Book Tickets Now</a>
+
+      </aside>
+    </div>
+
+    <!-- ── Coming Soon ── -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-subtitle">Mark Your Calendar</div>
+            <h2 class="section-title">COMING SOON</h2>
+          </div>
+        </div>
+        <div class="coming-soon-grid">
+
+          <div class="coming-card">
+            <div class="coming-banner" style="background-image:url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=70')">
+              <div class="coming-banner-badge"><div class="countdown-chip">⏳ 14 days</div></div>
+            </div>
+            <div class="coming-body">
+              <div class="coming-title">Blood Moon Rising</div>
+              <div class="coming-meta">Horror · Supernatural · June 7, 2026</div>
+              <div class="coming-countdown">
+                <div class="count-unit"><div class="count-num" id="cm1-d">14</div><div class="count-label">Days</div></div>
+                <div class="count-unit"><div class="count-num" id="cm1-h">08</div><div class="count-label">Hrs</div></div>
+                <div class="count-unit"><div class="count-num" id="cm1-m">42</div><div class="count-label">Min</div></div>
+                <div class="count-unit"><div class="count-num" id="cm1-s">15</div><div class="count-label">Sec</div></div>
+              </div>
+              <button class="btn btn-outline" style="width:100%;justify-content:center" onclick="showToast('🔔 Reminder Set!','We\'ll notify you before release.')">🔔 Remind Me</button>
+            </div>
+          </div>
+
+          <div class="coming-card">
+            <div class="coming-banner" style="background-image:url('https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=600&q=70')">
+              <div class="coming-banner-badge"><div class="countdown-chip">⏳ 28 days</div></div>
+            </div>
+            <div class="coming-body">
+              <div class="coming-title">Stellar Drift</div>
+              <div class="coming-meta">Sci-Fi · Animation · June 21, 2026</div>
+              <div class="coming-countdown">
+                <div class="count-unit"><div class="count-num">28</div><div class="count-label">Days</div></div>
+                <div class="count-unit"><div class="count-num">14</div><div class="count-label">Hrs</div></div>
+                <div class="count-unit"><div class="count-num">05</div><div class="count-label">Min</div></div>
+                <div class="count-unit"><div class="count-num">33</div><div class="count-label">Sec</div></div>
+              </div>
+              <button class="btn btn-outline" style="width:100%;justify-content:center" onclick="showToast('🔔 Reminder Set!','We\'ll notify you before release.')">🔔 Remind Me</button>
+            </div>
+          </div>
+
+          <div class="coming-card">
+            <div class="coming-banner" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=70')">
+              <div class="coming-banner-badge"><div class="countdown-chip">⏳ 45 days</div></div>
+            </div>
+            <div class="coming-body">
+              <div class="coming-title">Iron Verdict</div>
+              <div class="coming-meta">Action · Crime · July 8, 2026</div>
+              <div class="coming-countdown">
+                <div class="count-unit"><div class="count-num">45</div><div class="count-label">Days</div></div>
+                <div class="count-unit"><div class="count-num">22</div><div class="count-label">Hrs</div></div>
+                <div class="count-unit"><div class="count-num">18</div><div class="count-label">Min</div></div>
+                <div class="count-unit"><div class="count-num">51</div><div class="count-label">Sec</div></div>
+              </div>
+              <button class="btn btn-outline" style="width:100%;justify-content:center" onclick="showToast('🔔 Reminder Set!','We\'ll notify you before release.')">🔔 Remind Me</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="../js/shared.js"></script>
+  <script src="../js/movies.js"></script>
+
+</body>
+</html>

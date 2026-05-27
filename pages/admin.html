@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MegaCinema — Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body data-page="admin">
+
+  <div id="nav-placeholder"></div>
+  <div id="global-ui-placeholder"></div>
+
+  <main class="admin-main-wrap">
+    <div class="admin-layout">
+
+      <!-- ── Admin Sidebar ── -->
+      <aside class="admin-sidebar">
+        <div class="admin-logo">MEGA<span>C</span><em>ADMIN</em></div>
+        <ul class="admin-nav">
+          <li class="nav-group">Overview</li>
+          <li><a href="#" class="active">📊 Dashboard</a></li>
+          <li><a href="#">🔴 Live Bookings</a></li>
+          <li class="nav-group">Content</li>
+          <li><a href="#">🎬 Movies</a></li>
+          <li><a href="#">📅 Schedules</a></li>
+          <li><a href="#">🎥 Cinemas</a></li>
+          <li class="nav-group">Business</li>
+          <li><a href="#">💰 Revenue</a></li>
+          <li><a href="#">👥 Users</a></li>
+          <li><a href="#">🎁 Promotions</a></li>
+          <li><a href="#">⚙️ Settings</a></li>
+          <li style="margin-top:auto"><a href="../index.html">← Back to Site</a></li>
+        </ul>
+      </aside>
+
+      <!-- ── Admin Content ── -->
+      <div class="admin-content">
+
+        <div class="admin-header">
+          <div>
+            <h1 class="admin-title">DASHBOARD</h1>
+            <p class="admin-subtitle">Tuesday, May 26, 2026 · All Locations · Live Data</p>
+          </div>
+          <div class="admin-header-actions">
+            <button class="btn btn-outline" style="padding:8px 16px;font-size:.82rem">Export Report</button>
+            <button class="btn btn-primary" style="padding:8px 16px;font-size:.82rem">+ Add Movie</button>
+          </div>
+        </div>
+
+        <!-- Stat Cards -->
+        <div class="admin-stats">
+          <div class="admin-stat red">
+            <div class="stat-label">Today's Revenue</div>
+            <div class="stat-big">฿284,950</div>
+            <div class="stat-change up">↑ +18.4% vs yesterday</div>
+          </div>
+          <div class="admin-stat gold">
+            <div class="stat-label">Tickets Sold Today</div>
+            <div class="stat-big">1,847</div>
+            <div class="stat-change up">↑ +12.2% vs yesterday</div>
+          </div>
+          <div class="admin-stat blue">
+            <div class="stat-label">Active Bookings</div>
+            <div class="stat-big">394</div>
+            <div class="stat-change up">↑ Live right now</div>
+          </div>
+          <div class="admin-stat purple">
+            <div class="stat-label">New Members</div>
+            <div class="stat-big">128</div>
+            <div class="stat-change up">↑ +8.9% this week</div>
+          </div>
+        </div>
+
+        <!-- Revenue Chart -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div class="chart-title">WEEKLY REVENUE</div>
+            <div class="chart-tabs">
+              <button class="chart-tab active">7D</button>
+              <button class="chart-tab">1M</button>
+              <button class="chart-tab">3M</button>
+              <button class="chart-tab">YTD</button>
+            </div>
+          </div>
+          <div class="bar-chart" id="revenueChart"></div>
+        </div>
+
+        <!-- Tables Row -->
+        <div class="admin-tables-grid">
+
+          <!-- Top Movies -->
+          <div class="table-card">
+            <div class="table-head">
+              <h3>TOP MOVIES</h3>
+              <span class="table-sub">By revenue today</span>
+            </div>
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Movie</th>
+                  <th>Tickets</th>
+                  <th>Revenue</th>
+                  <th>Occ.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="movie-cell">
+                      <div class="movie-thumb" style="background-image:url('https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=100&q=60')"></div>
+                      Dune: Awakening
+                    </div>
+                  </td>
+                  <td>842</td>
+                  <td>฿138k</td>
+                  <td><span class="occ-high">97%</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="movie-cell">
+                      <div class="movie-thumb" style="background-image:url('https://images.unsplash.com/photo-1614680376739-414d95ff43df?w=100&q=60')"></div>
+                      Nova Collapse
+                    </div>
+                  </td>
+                  <td>614</td>
+                  <td>฿98k</td>
+                  <td><span class="occ-high">89%</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="movie-cell">
+                      <div class="movie-thumb" style="background-image:url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=100&q=60')"></div>
+                      Phantom Horizon
+                    </div>
+                  </td>
+                  <td>391</td>
+                  <td>฿48k</td>
+                  <td><span class="occ-mid">74%</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Cinema Performance -->
+          <div class="table-card">
+            <div class="table-head">
+              <h3>CINEMA PERFORMANCE</h3>
+              <span class="table-sub">Today</span>
+            </div>
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Location</th>
+                  <th>Tickets</th>
+                  <th>Occ.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Central World</td><td>487</td><td><span class="occ-high">91%</span></td></tr>
+                <tr><td>Siam Paragon</td><td>362</td><td><span class="occ-high">88%</span></td></tr>
+                <tr><td>Bangkapi</td>    <td>298</td><td><span class="occ-mid">76%</span></td></tr>
+                <tr><td>Phuket</td>      <td>254</td><td><span class="occ-mid">72%</span></td></tr>
+                <tr><td>Chiang Mai</td>  <td>213</td><td><span class="occ-mid">68%</span></td></tr>
+                <tr><td>Pattaya</td>     <td>233</td><td><span class="occ-mid">71%</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div><!-- /admin-tables-grid -->
+      </div><!-- /admin-content -->
+    </div><!-- /admin-layout -->
+  </main>
+
+  <script src="../js/shared.js"></script>
+  <script src="../js/admin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,167 @@
+/* ============================================================
+   MEGACINEMA — Dashboard Page Styles
+   ============================================================ */
+
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 32px;
+  padding-top: 100px;
+  padding-bottom: 80px;
+  align-items: start;
+}
+
+/* ─── Sidebar ────────────────────────────────────────────── */
+.sidebar {
+  background: var(--card);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 24px;
+  position: sticky;
+  top: 90px;
+}
+
+.profile-section {
+  text-align: center;
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--glass-border);
+}
+.profile-avatar {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--red), var(--purple));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; font-weight: 700;
+  margin: 0 auto 12px;
+  border: 3px solid rgba(232,23,58,0.3);
+}
+.profile-name { font-weight: 700; font-size: 1rem; margin-bottom: 2px; }
+
+.loyalty-bar-wrap  { margin-top: 12px; }
+.loyalty-bar-label { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-bottom: 6px; }
+.loyalty-bar       { height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+.loyalty-bar-fill  { height: 100%; background: linear-gradient(to right, var(--red), var(--gold)); border-radius: 2px; width: 65%; }
+
+.sidebar-nav { list-style: none; }
+.sidebar-nav li { margin-bottom: 4px; }
+.sidebar-nav a {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: var(--muted);
+  transition: all 0.2s;
+}
+.sidebar-nav a:hover,
+.sidebar-nav a.active { background: rgba(232,23,58,0.1); color: var(--white); }
+.sidebar-nav a.active { color: var(--red); }
+
+.has-badge { justify-content: space-between !important; }
+.notif-count {
+  background: var(--red);
+  color: white;
+  border-radius: 100px;
+  padding: 1px 7px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* ─── Stats Grid ─────────────────────────────────────────── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 36px;
+}
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s;
+}
+.stat-card:hover { border-color: rgba(255,255,255,0.15); transform: translateY(-2px); }
+.stat-icon  { font-size: 1.4rem; margin-bottom: 10px; }
+.stat-value { font-family: var(--font-display); font-size: 2rem; letter-spacing: 2px; line-height: 1; margin-bottom: 4px; }
+.stat-label { font-size: 0.78rem; color: var(--muted); }
+
+/* ─── Dashboard Section Title ────────────────────────────── */
+.dash-section-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+/* ─── Bookings List ──────────────────────────────────────── */
+.bookings-list { display: flex; flex-direction: column; gap: 12px; }
+.booking-item {
+  display: flex;
+  gap: 16px;
+  background: var(--card);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.3s;
+  align-items: center;
+}
+.booking-item:hover { border-color: rgba(255,255,255,0.15); }
+.booking-poster { width: 50px; height: 75px; border-radius: 6px; background-size: cover; background-position: center; flex-shrink: 0; }
+.booking-info   { flex: 1; }
+.booking-movie  { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+.booking-details { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+.booking-actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0; }
+
+.ticket-btn { padding: 6px 14px; font-size: 0.78rem; }
+
+.booking-status {
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.status-confirmed { background: rgba(0,200,100,0.15); color: #00c864; border: 1px solid rgba(0,200,100,0.3); }
+.status-expired   { background: rgba(255,255,255,0.05); color: var(--muted); border: 1px solid var(--glass-border); }
+
+/* ─── Points History ─────────────────────────────────────── */
+.points-list { display: flex; flex-direction: column; gap: 10px; }
+.points-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--card);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.points-icon {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.points-earn  { background: rgba(0,200,100,0.15); color: #00c864; }
+.points-spend { background: rgba(232,23,58,0.15);  color: var(--red); }
+.points-info  { flex: 1; }
+.points-label { font-size: 0.85rem; font-weight: 600; }
+.points-date  { font-size: 0.75rem; color: var(--muted); }
+.points-val   { font-family: var(--font-display); font-size: 1rem; letter-spacing: 1px; flex-shrink: 0; }
+.points-val.earn  { color: #00c864; }
+.points-val.spend { color: var(--red); }
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .dashboard-layout { grid-template-columns: 1fr; }
+  .sidebar          { position: static; }
+  .stats-grid       { grid-template-columns: repeat(2, 1fr); }
+  .booking-item     { flex-wrap: wrap; }
+  .booking-actions  { flex-direction: row; align-items: center; width: 100%; justify-content: flex-end; }
+}

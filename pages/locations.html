@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MegaCinema — Cinema Locations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/locations.css">
+</head>
+<body data-page="locations">
+
+  <div id="nav-placeholder"></div>
+  <div id="global-ui-placeholder"></div>
+
+  <main>
+    <section class="locations-page">
+      <div class="container">
+
+        <!-- Page Header -->
+        <div class="page-header">
+          <div class="section-subtitle">Thailand's Finest</div>
+          <h1 class="section-title">OUR CINEMAS</h1>
+          <p class="page-desc">25 locations across Thailand · IMAX · 4DX · Dolby Atmos · VIP Recliners</p>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="filterLocations('all',this)">All</button>
+          <button class="filter-btn" onclick="filterLocations('imax',this)">IMAX</button>
+          <button class="filter-btn" onclick="filterLocations('4dx',this)">4DX</button>
+          <button class="filter-btn" onclick="filterLocations('dolby',this)">Dolby Atmos</button>
+          <button class="filter-btn" onclick="filterLocations('vip',this)">VIP Recliner</button>
+        </div>
+
+        <!-- Locations Grid -->
+        <div class="locations-grid" id="locationsGrid">
+
+          <a href="booking.html" class="location-card" data-tags="imax 4dx dolby">
+            <div class="location-img" style="background-image:url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=500&q=70')">
+              <div class="location-facilities">
+                <span class="facility-chip">IMAX</span>
+                <span class="facility-chip">4DX</span>
+                <span class="facility-chip">Dolby</span>
+              </div>
+            </div>
+            <div class="location-body">
+              <div class="location-name">MegaCinema Central World</div>
+              <div class="location-address">📍 999 Rama I Rd, Pathum Wan, Bangkok</div>
+              <div class="location-screens">
+                <span class="screen-chip">12 Screens</span>
+                <span class="screen-chip">2,400 Seats</span>
+                <span class="screen-chip">Recliner</span>
+                <span class="screen-chip">Food Court</span>
+                <span class="screen-chip">Parking</span>
+              </div>
+              <div class="location-hours">🕐 Open 10:00 – 01:00</div>
+            </div>
+          </a>
+
+          <a href="booking.html" class="location-card" data-tags="imax dolby vip">
+            <div class="location-img" style="background-image:url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&q=70')">
+              <div class="location-facilities">
+                <span class="facility-chip">IMAX</span>
+                <span class="facility-chip">Dolby</span>
+              </div>
+            </div>
+            <div class="location-body">
+              <div class="location-name">MegaCinema Siam Paragon</div>
+              <div class="location-address">📍 991 Rama I Rd, Pathum Wan, Bangkok</div>
+              <div class="location-screens">
+                <span class="screen-chip">9 Screens</span>
+                <span class="screen-chip">1,800 Seats</span>
+                <span class="screen-chip">VIP Lounge</span>
+                <span class="screen-chip">Parking</span>
+              </div>
+              <div class="location-hours">🕐 Open 10:30 – 00:30</div>
+            </div>
+          </a>
+
+          <a href="booking.html" class="location-card" data-tags="4dx">
+            <div class="location-img" style="background-image:url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=500&q=70')">
+              <div class="location-facilities">
+                <span class="facility-chip">4DX</span>
+                <span class="facility-chip">ScreenX</span>
+              </div>
+            </div>
+            <div class="location-body">
+              <div class="location-name">MegaCinema Bangkapi</div>
+              <div class="location-address">📍 3522 Lat Phrao Rd, Bangkok</div>
+              <div class="location-screens">
+                <span class="screen-chip">8 Screens</span>
+                <span class="screen-chip">1,600 Seats</span>
+                <span class="screen-chip">Food Court</span>
+                <span class="screen-chip">Parking</span>
+              </div>
+              <div class="location-hours">🕐 Open 10:00 – 00:00</div>
+            </div>
+          </a>
+
+          <a href="booking.html" class="location-card" data-tags="imax vip">
+            <div class="location-img" style="background-image:url('https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500&q=70')">
+              <div class="location-facilities">
+                <span class="facility-chip">IMAX</span>
+                <span class="facility-chip">VIP</span>
+              </div>
+            </div>
+            <div class="location-body">
+              <div class="location-name">MegaCinema Pattaya Beach</div>
+              <div class="location-address">📍 Central Festival Pattaya Beach, Chonburi</div>
+              <div class="location-screens">
+                <span class="screen-chip">6 Screens</span>
+                <span class="screen-chip">1,200 Seats</span>
+                <span class="screen-chip">Couples</span>
+              </div>
+              <div class="location-hours">🕐 Open 11:00 – 23:30</div>
+            </div>
+          </a>
+
+          <a href="booking.html" class="location-card" data-tags="dolby 4dx">
+            <div class="location-img" style="background-image:url('https://images.unsplash.com/photo-1509281373149-e957c6296406?w=500&q=70')">
+              <div class="location-facilities">
+                <span class="facility-chip">Dolby</span>
+                <span class="facility-chip">4DX</span>
+              </div>
+            </div>
+            <div class="location-body">
+              <div class="location-name">MegaCinema Chiang Mai</div>
+              <div class="location-address">📍 Central Chiang Mai, Nimmanhaemin Rd</div>
+              <div class="location-screens">
+                <span class="screen-chip">7 Screens</span>
+                <span class="screen-chip">1,400 Seats</span>
+                <span class="screen-chip">Food Court</span>
+              </div>
+              <div class="location-hours">🕐 Open 10:00 – 23:30</div>
+            </div>
+          </a>
+
+          <a href="booking.html" class="location-card" data-tags="imax dolby vip">
+            <div class="location-img" style="background-image:url('https://images.unsplash.com/photo-1485846234645-a62644f84728?w=500&q=70')">
+              <div class="location-facilities">
+                <span class="facility-chip">IMAX</span>
+                <span class="facility-chip">Dolby</span>
+              </div>
+            </div>
+            <div class="location-body">
+              <div class="location-name">MegaCinema Phuket</div>
+              <div class="location-address">📍 Central Phuket Festival, Phuket Town</div>
+              <div class="location-screens">
+                <span class="screen-chip">10 Screens</span>
+                <span class="screen-chip">2,000 Seats</span>
+                <span class="screen-chip">Sky Bar</span>
+                <span class="screen-chip">VIP</span>
+              </div>
+              <div class="location-hours">🕐 Open 10:00 – 01:00</div>
+            </div>
+          </a>
+
+        </div><!-- /locationsGrid -->
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="../js/shared.js"></script>
+  <script src="../js/locations.js"></script>
+
+</body>
+</html>

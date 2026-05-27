@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MegaCinema — Book Tickets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/booking.css">
+</head>
+<body data-page="booking">
+
+  <div id="nav-placeholder"></div>
+  <div id="global-ui-placeholder"></div>
+
+  <main>
+    <div class="booking-page">
+      <div class="container">
+
+        <!-- Breadcrumb & Title -->
+        <div class="booking-header">
+          <div class="section-subtitle">Step 2 of 3</div>
+          <h2 class="section-title">SELECT YOUR SEATS</h2>
+          <div class="booking-chips">
+            <div class="chip">🎬 Dune: Awakening</div>
+            <div class="chip">📍 MegaCinema Central</div>
+            <div class="chip">📅 Tue May 26</div>
+            <div class="chip chip-blue">🕕 19:30 · IMAX</div>
+          </div>
+        </div>
+
+        <!-- Main Layout -->
+        <div class="booking-layout">
+
+          <!-- ── Seat Map ── -->
+          <div class="seat-map-section">
+            <div class="screen-wrap">
+              <div class="screen-bar"></div>
+              <div class="screen-label">Screen — All Eyes This Way</div>
+            </div>
+
+            <div class="seats-grid" id="seatsGrid">
+              <!-- Built dynamically by booking.js -->
+            </div>
+
+            <div class="seat-legend">
+              <div class="legend-item"><div class="legend-swatch swatch-available"></div> Available</div>
+              <div class="legend-item"><div class="legend-swatch swatch-selected"></div> Selected</div>
+              <div class="legend-item"><div class="legend-swatch swatch-taken"></div> Taken</div>
+              <div class="legend-item"><div class="legend-swatch swatch-vip"></div> VIP</div>
+              <div class="legend-item"><div class="legend-swatch swatch-couple"></div> Couple</div>
+            </div>
+          </div>
+
+          <!-- ── Order Summary ── -->
+          <aside class="booking-summary">
+            <div class="summary-title">ORDER SUMMARY</div>
+
+            <div class="summary-movie">
+              <div class="summary-poster" style="background-image:url('https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=200&q=60')"></div>
+              <div class="summary-meta">
+                <div class="summary-movie-title">Dune: Awakening</div>
+                <div class="summary-show">IMAX • 19:30<br>Tue, May 26, 2026<br>MegaCinema Central</div>
+              </div>
+            </div>
+
+            <!-- Price Breakdown -->
+            <div class="summary-breakdown">
+              <div class="summary-row"><span class="label">Standard ×<span id="std-count">0</span></span><span>฿<span id="std-price">0</span></span></div>
+              <div class="summary-row"><span class="label">VIP ×<span id="vip-count">0</span></span><span>฿<span id="vip-price">0</span></span></div>
+              <div class="summary-row"><span class="label">Snacks</span><span>฿<span id="snack-price">0</span></span></div>
+              <div class="summary-row"><span class="label">Booking Fee</span><span>฿30</span></div>
+              <div class="summary-row discount-row"><span class="label">Promo Discount</span><span>-฿<span id="discount">0</span></span></div>
+              <div class="summary-row total-row"><span>Total</span><span class="total-amount">฿<span id="total-price">30</span></span></div>
+            </div>
+
+            <!-- Snack Add-ons -->
+            <div class="snacks-section">
+              <div class="snacks-title">🍿 Add Snacks & Combos</div>
+              <div class="snack-item">
+                <div class="snack-emoji">🍿</div>
+                <div class="snack-info"><div class="snack-name">Large Popcorn</div><div class="snack-price">฿89</div></div>
+                <div class="snack-qty">
+                  <button class="qty-btn" onclick="changeSnack('pop',-1)">−</button>
+                  <span class="qty-num" id="pop-qty">0</span>
+                  <button class="qty-btn" onclick="changeSnack('pop',1)">+</button>
+                </div>
+              </div>
+              <div class="snack-item">
+                <div class="snack-emoji">🥤</div>
+                <div class="snack-info"><div class="snack-name">Mega Combo (Corn + 2 Drinks)</div><div class="snack-price">฿299</div></div>
+                <div class="snack-qty">
+                  <button class="qty-btn" onclick="changeSnack('combo',-1)">−</button>
+                  <span class="qty-num" id="combo-qty">0</span>
+                  <button class="qty-btn" onclick="changeSnack('combo',1)">+</button>
+                </div>
+              </div>
+              <div class="snack-item">
+                <div class="snack-emoji">🍦</div>
+                <div class="snack-info"><div class="snack-name">Ice Cream Cup</div><div class="snack-price">฿59</div></div>
+                <div class="snack-qty">
+                  <button class="qty-btn" onclick="changeSnack('ice',-1)">−</button>
+                  <span class="qty-num" id="ice-qty">0</span>
+                  <button class="qty-btn" onclick="changeSnack('ice',1)">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Promo Code -->
+            <div class="promo-row">
+              <input class="promo-input" placeholder="Promo code (try: MEGA20)" id="promoInput">
+              <button class="promo-apply" onclick="applyPromo()">Apply</button>
+            </div>
+            <div id="promo-msg" class="promo-msg"></div>
+
+            <!-- Pay Button -->
+            <button class="btn btn-primary pay-btn" onclick="handlePayment()">Proceed to Payment →</button>
+            <div class="secure-note">🔒 Secured by Stripe · 256-bit encryption</div>
+          </aside>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="../js/shared.js"></script>
+  <script src="../js/booking.js"></script>
+
+</body>
+</html>
